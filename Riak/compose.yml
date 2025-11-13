@@ -1,0 +1,14 @@
+services:
+  riak:
+    image: basho/riak-kv
+    container_name: riak-kv
+    ports:
+      - "8087:8087"
+      - "8098:8098"
+    environment:
+      - CLUSTER_NAME=riak_cluster
+    volumes:
+      - riak_data:/var/lib/riak
+
+volumes:
+  riak_data:
